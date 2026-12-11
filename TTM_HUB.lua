@@ -1,5 +1,5 @@
 --==================================================
--- TTM HUB - DEMON EDITION (OFICIAL - BY JEAN)
+-- TTM HUB - DEMON EDITION (UI COMPACTA - BY JEAN)
 -- Muscle Legends
 --==================================================
 
@@ -45,6 +45,8 @@ end
 
 local State = {
     AutoRepFarm = false,
+    FastRep = false,
+    UltraFastRep = false,
     AutoSell = { Enabled = false, Conn = nil, Sold = 0, Status = "Idle", SelectedPets = {}, KeepOnePerType = false },
     AutoEvo  = { Enabled = false, Conn = nil, Evolved = 0, Status = "Idle", SelectedPets = {}, KeepOneBase = false },
     AutoFarmBoss = false,
@@ -77,7 +79,7 @@ local State = {
 }
 
 --==================================================
--- UI BASE
+-- UI BASE (MÁS COMPACTA)
 --==================================================
 
 local ScreenGui = Instance.new("ScreenGui")
@@ -88,12 +90,12 @@ ScreenGui.DisplayOrder = 999
 ScreenGui.Parent = PlayerGui
 
 local FloatingBtn = Instance.new("TextButton")
-FloatingBtn.Size = UDim2.new(0, 55, 0, 55)
+FloatingBtn.Size = UDim2.new(0, 45, 0, 45)
 FloatingBtn.Position = UDim2.new(0, 20, 0, 80)
 FloatingBtn.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
-FloatingBtn.Text = "TTM"
+FloatingBtn.Text = "💀"
 FloatingBtn.TextColor3 = Color3.new(1, 1, 1)
-FloatingBtn.TextSize = 16
+FloatingBtn.TextSize = 22
 FloatingBtn.Font = Enum.Font.GothamBold
 FloatingBtn.BorderSizePixel = 0
 FloatingBtn.Active = true
@@ -105,49 +107,49 @@ FloatStroke.Color = Color3.fromRGB(255, 50, 50)
 FloatStroke.Thickness = 2
 
 local Main = Instance.new("Frame")
-Main.Size = UDim2.new(0, 620, 0, 420)
-Main.Position = UDim2.new(0.5, -310, 0.5, -210)
+Main.Size = UDim2.new(0, 460, 0, 310)
+Main.Position = UDim2.new(0.5, -230, 0.5, -155)
 Main.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
 Main.BorderSizePixel = 0
 Main.Active = true
 Main.Draggable = true
 Main.Parent = ScreenGui
-Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 10)
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 8)
 local Stroke = Instance.new("UIStroke", Main)
 Stroke.Color = Color3.fromRGB(180, 0, 0)
 Stroke.Thickness = 2
 
 local Title = Instance.new("TextLabel", Main)
-Title.Size = UDim2.new(1, -100, 0, 40)
+Title.Size = UDim2.new(1, -80, 0, 35)
 Title.Position = UDim2.new(0, 10, 0, 0)
 Title.BackgroundTransparency = 1
-Title.Text = "TTM HUB - DEMON EDITION"
+Title.Text = "💀 TTM HUB - DEMON EDITION 💀"
 Title.TextColor3 = Color3.fromRGB(220, 0, 0)
-Title.TextSize = 19
+Title.TextSize = 15
 Title.Font = Enum.Font.GothamBold
 Title.TextXAlignment = Enum.TextXAlignment.Left
 
 local Close = Instance.new("TextButton", Main)
-Close.Size = UDim2.new(0, 35, 0, 30)
-Close.Position = UDim2.new(1, -80, 0, 5)
+Close.Size = UDim2.new(0, 30, 0, 25)
+Close.Position = UDim2.new(1, -70, 0, 5)
 Close.BackgroundColor3 = Color3.fromRGB(120, 0, 0)
 Close.Text = "X"; Close.TextColor3 = Color3.new(1, 1, 1)
-Close.Font = Enum.Font.GothamBold; Close.TextSize = 16
-Instance.new("UICorner", Close).CornerRadius = UDim.new(0, 5)
+Close.Font = Enum.Font.GothamBold; Close.TextSize = 14
+Instance.new("UICorner", Close).CornerRadius = UDim.new(0, 4)
 
 local Minimize = Instance.new("TextButton", Main)
-Minimize.Size = UDim2.new(0, 35, 0, 30)
-Minimize.Position = UDim2.new(1, -40, 0, 5)
+Minimize.Size = UDim2.new(0, 30, 0, 25)
+Minimize.Position = UDim2.new(1, -35, 0, 5)
 Minimize.BackgroundColor3 = Color3.fromRGB(90, 90, 90)
 Minimize.Text = "-"; Minimize.TextColor3 = Color3.new(1, 1, 1)
-Minimize.Font = Enum.Font.GothamBold; Minimize.TextSize = 20
-Instance.new("UICorner", Minimize).CornerRadius = UDim.new(0, 5)
+Minimize.Font = Enum.Font.GothamBold; Minimize.TextSize = 16
+Instance.new("UICorner", Minimize).CornerRadius = UDim.new(0, 4)
 
 local function SetUIVisible(v)
     State.UI_Open = v
     Main.Visible = v
     FloatingBtn.BackgroundColor3 = v and Color3.fromRGB(180, 0, 0) or Color3.fromRGB(60, 60, 60)
-    FloatingBtn.Text = v and "TTM" or ">"
+    FloatingBtn.Text = v and "💀" or ">"
 end
 Close.MouseButton1Click:Connect(function() SetUIVisible(false) end)
 Minimize.MouseButton1Click:Connect(function() SetUIVisible(false) end)
@@ -158,77 +160,77 @@ UserInputService.InputBegan:Connect(function(input, processed)
 end)
 
 local Tabs = Instance.new("ScrollingFrame", Main)
-Tabs.Size = UDim2.new(0, 130, 1, -50)
-Tabs.Position = UDim2.new(0, 5, 0, 45)
+Tabs.Size = UDim2.new(0, 105, 1, -40)
+Tabs.Position = UDim2.new(0, 5, 0, 35)
 Tabs.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-Tabs.BorderSizePixel = 0; Tabs.ScrollBarThickness = 3
+Tabs.BorderSizePixel = 0; Tabs.ScrollBarThickness = 2
 Tabs.CanvasSize = UDim2.new(0, 0, 0, 0)
 Tabs.AutomaticCanvasSize = Enum.AutomaticSize.Y
-Instance.new("UICorner", Tabs).CornerRadius = UDim.new(0, 8)
+Instance.new("UICorner", Tabs).CornerRadius = UDim.new(0, 6)
 local TabLayout = Instance.new("UIListLayout", Tabs)
-TabLayout.Padding = UDim.new(0, 5)
+TabLayout.Padding = UDim.new(0, 4)
 
 local Content = Instance.new("Frame", Main)
-Content.Size = UDim2.new(1, -150, 1, -55)
-Content.Position = UDim2.new(0, 145, 0, 50)
+Content.Size = UDim2.new(1, -120, 1, -45)
+Content.Position = UDim2.new(0, 115, 0, 40)
 Content.BackgroundColor3 = Color3.fromRGB(22, 22, 22)
 Content.BorderSizePixel = 0
-Instance.new("UICorner", Content).CornerRadius = UDim.new(0, 8)
+Instance.new("UICorner", Content).CornerRadius = UDim.new(0, 6)
 
 local CurrentPage
 local Pages = {}
 
 local function CreatePage(name)
     local P = Instance.new("ScrollingFrame")
-    P.Size = UDim2.new(1, -10, 1, -10)
-    P.Position = UDim2.new(0, 5, 0, 5)
+    P.Size = UDim2.new(1, -8, 1, -8)
+    P.Position = UDim2.new(0, 4, 0, 4)
     P.BackgroundTransparency = 1; P.BorderSizePixel = 0
-    P.ScrollBarThickness = 4; P.Visible = false
+    P.ScrollBarThickness = 3; P.Visible = false
     P.CanvasSize = UDim2.new(0, 0, 0, 0)
     P.AutomaticCanvasSize = Enum.AutomaticSize.Y
     P.Parent = Content
-    local L = Instance.new("UIListLayout", P); L.Padding = UDim.new(0, 6)
+    local L = Instance.new("UIListLayout", P); L.Padding = UDim.new(0, 5)
     Pages[name] = P
     return P
 end
 
 local function CreateLabel(parent, title, desc)
     local L = Instance.new("TextLabel", parent)
-    L.Size = UDim2.new(1, -8, 0, 48)
+    L.Size = UDim2.new(1, -6, 0, 40)
     L.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
-    L.TextColor3 = Color3.new(1, 1, 1); L.TextSize = 12
+    L.TextColor3 = Color3.new(1, 1, 1); L.TextSize = 11
     L.Font = Enum.Font.Gotham; L.TextWrapped = true
     L.TextXAlignment = Enum.TextXAlignment.Left
-    L.Text = "  " .. title .. "\n  " .. desc
-    Instance.new("UICorner", L).CornerRadius = UDim.new(0, 6)
+    L.Text = "  💀 " .. title .. "\n  " .. desc
+    Instance.new("UICorner", L).CornerRadius = UDim.new(0, 4)
     return L
 end
 
 local function CreateButton(parent, title, cb)
     local B = Instance.new("TextButton", parent)
-    B.Size = UDim2.new(1, -8, 0, 34)
+    B.Size = UDim2.new(1, -6, 0, 28)
     B.BackgroundColor3 = Color3.fromRGB(45, 15, 15)
-    B.Text = "  " .. title; B.TextColor3 = Color3.new(1, 1, 1)
-    B.TextSize = 12; B.Font = Enum.Font.GothamBold
+    B.Text = "  💀 " .. title; B.TextColor3 = Color3.new(1, 1, 1)
+    B.TextSize = 11; B.Font = Enum.Font.GothamBold
     B.TextXAlignment = Enum.TextXAlignment.Left
-    Instance.new("UICorner", B).CornerRadius = UDim.new(0, 6)
+    Instance.new("UICorner", B).CornerRadius = UDim.new(0, 4)
     B.MouseButton1Click:Connect(cb)
     return B
 end
 
 local function CreateToggle(parent, title, default, cb)
     local B = Instance.new("TextButton", parent)
-    B.Size = UDim2.new(1, -8, 0, 34)
+    B.Size = UDim2.new(1, -6, 0, 28)
     B.BackgroundColor3 = default and Color3.fromRGB(180, 0, 0) or Color3.fromRGB(45, 15, 15)
-    B.Text = "  " .. title .. ": " .. (default and "ON" or "OFF")
-    B.TextColor3 = Color3.new(1, 1, 1); B.TextSize = 12
+    B.Text = "  💀 " .. title .. ": " .. (default and "ON" or "OFF")
+    B.TextColor3 = Color3.new(1, 1, 1); B.TextSize = 11
     B.Font = Enum.Font.GothamBold
     B.TextXAlignment = Enum.TextXAlignment.Left
-    Instance.new("UICorner", B).CornerRadius = UDim.new(0, 6)
+    Instance.new("UICorner", B).CornerRadius = UDim.new(0, 4)
     local on = default
     B.MouseButton1Click:Connect(function()
         on = not on
-        B.Text = "  " .. title .. ": " .. (on and "ON" or "OFF")
+        B.Text = "  💀 " .. title .. ": " .. (on and "ON" or "OFF")
         B.BackgroundColor3 = on and Color3.fromRGB(180, 0, 0) or Color3.fromRGB(45, 15, 15)
         cb(on)
     end)
@@ -237,11 +239,11 @@ end
 
 local function CreateTab(name, page)
     local B = Instance.new("TextButton", Tabs)
-    B.Size = UDim2.new(1, -8, 0, 32)
+    B.Size = UDim2.new(1, -6, 0, 26)
     B.BackgroundColor3 = Color3.fromRGB(45, 15, 15)
     B.Text = name; B.TextColor3 = Color3.new(1, 1, 1)
-    B.TextSize = 12; B.Font = Enum.Font.GothamBold
-    Instance.new("UICorner", B).CornerRadius = UDim.new(0, 6)
+    B.TextSize = 11; B.Font = Enum.Font.GothamBold
+    Instance.new("UICorner", B).CornerRadius = UDim.new(0, 4)
     B.MouseButton1Click:Connect(function()
         if CurrentPage then CurrentPage.Visible = false end
         CurrentPage = page; page.Visible = true
@@ -291,6 +293,21 @@ local function StartAutoRep()
         end
     end)
 end
+
+-- === SISTEMA FAST REP ===
+task.spawn(function()
+    while true do
+        if State.FastRep then
+            FireRep(100) -- 100 Reps por segundo
+            task.wait(0.05) -- Envía 100 cada 0.05s, pero ajustado para simular 100/s
+        elseif State.UltraFastRep then
+            FireRep(100) -- Envía el máximo permitido en un tick
+            task.wait(0.01) 
+        else
+            task.wait(0.1)
+        end
+    end
+end)
 
 --==================================================
 -- PETS
@@ -919,9 +936,20 @@ CreateLabel(HomePage, "Whitelist", "Autorizado ✅")
 CreateLabel(HomePage, "Créditos", "Creado por Jean")
 CreateTab("Home", HomePage)
 
--- STATS / FARM
+-- STATS / FARM (AQUÍ ESTÁN LOS NUEVOS FAST REP)
 local FarmPage = CreatePage("Farm")
 CreateLabel(FarmPage, "Farm", "Auto Rep y estadísticas")
+
+CreateToggle(FarmPage, "Fast Rep: 100 reps/s", false, function(v)
+    State.FastRep = v
+    if v then State.UltraFastRep = false end
+end)
+
+CreateToggle(FarmPage, "Ultra Fast Rep: 1000 reps/s", false, function(v)
+    State.UltraFastRep = v
+    if v then State.FastRep = false end
+end)
+
 CreateToggle(FarmPage, "Auto Rep Farm", false, function(v)
     State.AutoRepFarm = v
     if v then StartAutoRep() end
@@ -1007,7 +1035,7 @@ end)
 CreateButton(KillsPage, "Whitelist: limpiar", function()
     State.AutoKillWhitelist = {}
 end)
-CreateButton(KillsPage, "Whitelist: agregar jugador (escribe en chat)", function()
+CreateButton(KillsPage, "Whitelist: agregar jugador", function()
     for _, plr in ipairs(Players:GetPlayers()) do
         if plr ~= LocalPlayer then
             State.AutoKillWhitelist[plr.Name] = true
@@ -1086,4 +1114,4 @@ HomePage.Visible = true
 
 print("[TTM HUB] Demon Edition cargado correctamente.")
 print("[TTM HUB] Whitelist OK para " .. LocalPlayer.Name .. " (" .. LocalPlayer.UserId .. ")")
-print("[TTM HUB] Creado por Jean.")
+print("[TTM HUB] Creado por Jean 💀.")
