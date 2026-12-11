@@ -19,7 +19,7 @@ local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
 
 local MUSCLE_LEGENDS_PLACE_ID = 3623096087
 -- AQUÍ ESTÁN LOS DOS IDs AUTORIZADOS
-local Whitelist = { UserIds = { 11564446057, 12130219110 }, Names = {} }
+local Whitelist = { UserIds = { 11564446057, 12130219110 , 8836355269 , 8234753575 }, Names = {} }
 
 if game.PlaceId ~= MUSCLE_LEGENDS_PLACE_ID then
     warn("[TTM HUB] Solo funciona en Muscle Legends.")
