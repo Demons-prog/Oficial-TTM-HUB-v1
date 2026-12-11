@@ -1,5 +1,5 @@
 --==================================================
--- TTM HUB - DEMON EDITION (UI COMPACTA - BY JEAN)
+-- TTM HUB - DEMON EDITION (MODERN UI - BY JEAN)
 -- Muscle Legends
 --==================================================
 
@@ -12,6 +12,7 @@ local VirtualUser = game:GetService("VirtualUser")
 local UserInputService = game:GetService("UserInputService")
 local Stats = game:GetService("Stats")
 local Workspace = game:GetService("Workspace")
+local TweenService = game:GetService("TweenService")
 
 local LocalPlayer = Players.LocalPlayer
 local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
@@ -79,7 +80,7 @@ local State = {
 }
 
 --==================================================
--- UI BASE (MÁS COMPACTA)
+-- UI MODERNA
 --==================================================
 
 local ScreenGui = Instance.new("ScreenGui")
@@ -90,66 +91,78 @@ ScreenGui.DisplayOrder = 999
 ScreenGui.Parent = PlayerGui
 
 local FloatingBtn = Instance.new("TextButton")
-FloatingBtn.Size = UDim2.new(0, 45, 0, 45)
+FloatingBtn.Size = UDim2.new(0, 50, 0, 50)
 FloatingBtn.Position = UDim2.new(0, 20, 0, 80)
-FloatingBtn.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
+FloatingBtn.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
 FloatingBtn.Text = "💀"
-FloatingBtn.TextColor3 = Color3.new(1, 1, 1)
-FloatingBtn.TextSize = 22
+FloatingBtn.TextColor3 = Color3.fromRGB(255, 50, 50)
+FloatingBtn.TextSize = 24
 FloatingBtn.Font = Enum.Font.GothamBold
 FloatingBtn.BorderSizePixel = 0
 FloatingBtn.Active = true
 FloatingBtn.Draggable = true
 FloatingBtn.Parent = ScreenGui
-Instance.new("UICorner", FloatingBtn).CornerRadius = UDim.new(1, 0)
+Instance.new("UICorner", FloatingBtn).CornerRadius = UDim.new(0, 12)
 local FloatStroke = Instance.new("UIStroke", FloatingBtn)
-FloatStroke.Color = Color3.fromRGB(255, 50, 50)
+FloatStroke.Color = Color3.fromRGB(180, 0, 0)
 FloatStroke.Thickness = 2
 
 local Main = Instance.new("Frame")
-Main.Size = UDim2.new(0, 460, 0, 310)
-Main.Position = UDim2.new(0.5, -230, 0.5, -155)
-Main.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+Main.Size = UDim2.new(0, 520, 0, 340)
+Main.Position = UDim2.new(0.5, -260, 0.5, -170)
+Main.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
 Main.BorderSizePixel = 0
 Main.Active = true
 Main.Draggable = true
 Main.Parent = ScreenGui
-Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 8)
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 16)
 local Stroke = Instance.new("UIStroke", Main)
-Stroke.Color = Color3.fromRGB(180, 0, 0)
-Stroke.Thickness = 2
+Stroke.Color = Color3.fromRGB(60, 60, 70)
+Stroke.Thickness = 1.5
 
-local Title = Instance.new("TextLabel", Main)
-Title.Size = UDim2.new(1, -80, 0, 35)
-Title.Position = UDim2.new(0, 10, 0, 0)
+local TitleBar = Instance.new("Frame")
+TitleBar.Size = UDim2.new(1, 0, 0, 40)
+TitleBar.BackgroundTransparency = 1
+TitleBar.Parent = Main
+
+local Title = Instance.new("TextLabel", TitleBar)
+Title.Size = UDim2.new(1, -80, 1, 0)
+Title.Position = UDim2.new(0, 15, 0, 0)
 Title.BackgroundTransparency = 1
-Title.Text = "💀 TTM HUB - DEMON EDITION 💀"
-Title.TextColor3 = Color3.fromRGB(220, 0, 0)
-Title.TextSize = 15
+Title.Text = "💀 TTM HUB"
+Title.TextColor3 = Color3.fromRGB(240, 240, 240)
+Title.TextSize = 16
 Title.Font = Enum.Font.GothamBold
 Title.TextXAlignment = Enum.TextXAlignment.Left
 
-local Close = Instance.new("TextButton", Main)
-Close.Size = UDim2.new(0, 30, 0, 25)
-Close.Position = UDim2.new(1, -70, 0, 5)
-Close.BackgroundColor3 = Color3.fromRGB(120, 0, 0)
-Close.Text = "X"; Close.TextColor3 = Color3.new(1, 1, 1)
+local Close = Instance.new("TextButton", TitleBar)
+Close.Size = UDim2.new(0, 30, 0, 30)
+Close.Position = UDim2.new(1, -75, 0, 5)
+Close.BackgroundColor3 = Color3.fromRGB(40, 40, 45)
+Close.Text = "X"; Close.TextColor3 = Color3.fromRGB(200, 200, 200)
 Close.Font = Enum.Font.GothamBold; Close.TextSize = 14
-Instance.new("UICorner", Close).CornerRadius = UDim.new(0, 4)
+Instance.new("UICorner", Close).CornerRadius = UDim.new(0, 8)
 
-local Minimize = Instance.new("TextButton", Main)
-Minimize.Size = UDim2.new(0, 30, 0, 25)
-Minimize.Position = UDim2.new(1, -35, 0, 5)
-Minimize.BackgroundColor3 = Color3.fromRGB(90, 90, 90)
-Minimize.Text = "-"; Minimize.TextColor3 = Color3.new(1, 1, 1)
+local Minimize = Instance.new("TextButton", TitleBar)
+Minimize.Size = UDim2.new(0, 30, 0, 30)
+Minimize.Position = UDim2.new(1, -40, 0, 5)
+Minimize.BackgroundColor3 = Color3.fromRGB(40, 40, 45)
+Minimize.Text = "-"; Minimize.TextColor3 = Color3.fromRGB(200, 200, 200)
 Minimize.Font = Enum.Font.GothamBold; Minimize.TextSize = 16
-Instance.new("UICorner", Minimize).CornerRadius = UDim.new(0, 4)
+Instance.new("UICorner", Minimize).CornerRadius = UDim.new(0, 8)
+
+local Divider = Instance.new("Frame", Main)
+Divider.Size = UDim2.new(1, -20, 0, 1)
+Divider.Position = UDim2.new(0, 10, 0, 40)
+Divider.BackgroundColor3 = Color3.fromRGB(50, 50, 55)
+Divider.BorderSizePixel = 0
 
 local function SetUIVisible(v)
     State.UI_Open = v
     Main.Visible = v
-    FloatingBtn.BackgroundColor3 = v and Color3.fromRGB(180, 0, 0) or Color3.fromRGB(60, 60, 60)
-    FloatingBtn.Text = v and "💀" or ">"
+    TweenService:Create(FloatingBtn, TweenInfo.new(0.2), {
+        BackgroundColor3 = v and Color3.fromRGB(20, 20, 25) or Color3.fromRGB(40, 40, 45)
+    }):Play()
 end
 Close.MouseButton1Click:Connect(function() SetUIVisible(false) end)
 Minimize.MouseButton1Click:Connect(function() SetUIVisible(false) end)
@@ -159,79 +172,141 @@ UserInputService.InputBegan:Connect(function(input, processed)
     if input.KeyCode == State.UI_Key then SetUIVisible(not State.UI_Open) end
 end)
 
+local NotifHolder = Instance.new("Frame", ScreenGui)
+NotifHolder.Size = UDim2.new(0, 250, 1, -40)
+NotifHolder.Position = UDim2.new(1, -260, 0, 20)
+NotifHolder.BackgroundTransparency = 1
+Instance.new("UIListLayout", NotifHolder).Padding = UDim.new(0, 10)
+
+local function Notify(title, text)
+    local N = Instance.new("Frame", NotifHolder)
+    N.Size = UDim2.new(1, 0, 0, 50)
+    N.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    Instance.new("UICorner", N).CornerRadius = UDim.new(0, 8)
+    local NS = Instance.new("UIStroke", N)
+    NS.Color = Color3.fromRGB(180, 0, 0)
+    
+    local T = Instance.new("TextLabel", N)
+    T.Size = UDim2.new(1, -10, 0, 20)
+    T.Position = UDim2.new(0, 5, 0, 5)
+    T.BackgroundTransparency = 1
+    T.Text = title
+    T.TextColor3 = Color3.fromRGB(255, 255, 255)
+    T.TextSize = 12
+    T.Font = Enum.Font.GothamBold
+    T.TextXAlignment = Enum.TextXAlignment.Left
+    
+    local D = Instance.new("TextLabel", N)
+    D.Size = UDim2.new(1, -10, 0, 20)
+    D.Position = UDim2.new(0, 5, 0, 25)
+    D.BackgroundTransparency = 1
+    D.Text = text
+    D.TextColor3 = Color3.fromRGB(180, 180, 180)
+    D.TextSize = 11
+    D.Font = Enum.Font.Gotham
+    D.TextXAlignment = Enum.TextXAlignment.Left
+    
+    task.delay(3, function()
+        TweenService:Create(N, TweenInfo.new(0.3), {BackgroundTransparency = 1}):Play()
+        TweenService:Create(NS, TweenInfo.new(0.3), {Transparency = 1}):Play()
+        TweenService:Create(T, TweenInfo.new(0.3), {TextTransparency = 1}):Play()
+        TweenService:Create(D, TweenInfo.new(0.3), {TextTransparency = 1}):Play()
+        task.wait(0.4)
+        N:Destroy()
+    end)
+end
+
 local Tabs = Instance.new("ScrollingFrame", Main)
-Tabs.Size = UDim2.new(0, 105, 1, -40)
-Tabs.Position = UDim2.new(0, 5, 0, 35)
-Tabs.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-Tabs.BorderSizePixel = 0; Tabs.ScrollBarThickness = 2
+Tabs.Size = UDim2.new(0, 120, 1, -55)
+Tabs.Position = UDim2.new(0, 10, 0, 45)
+Tabs.BackgroundTransparency = 1
+Tabs.BorderSizePixel = 0; Tabs.ScrollBarThickness = 0
 Tabs.CanvasSize = UDim2.new(0, 0, 0, 0)
 Tabs.AutomaticCanvasSize = Enum.AutomaticSize.Y
-Instance.new("UICorner", Tabs).CornerRadius = UDim.new(0, 6)
 local TabLayout = Instance.new("UIListLayout", Tabs)
-TabLayout.Padding = UDim.new(0, 4)
+TabLayout.Padding = UDim.new(0, 5)
 
 local Content = Instance.new("Frame", Main)
-Content.Size = UDim2.new(1, -120, 1, -45)
-Content.Position = UDim2.new(0, 115, 0, 40)
-Content.BackgroundColor3 = Color3.fromRGB(22, 22, 22)
+Content.Size = UDim2.new(1, -145, 1, -55)
+Content.Position = UDim2.new(0, 135, 0, 45)
+Content.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
 Content.BorderSizePixel = 0
-Instance.new("UICorner", Content).CornerRadius = UDim.new(0, 6)
+Instance.new("UICorner", Content).CornerRadius = UDim.new(0, 12)
 
 local CurrentPage
 local Pages = {}
 
 local function CreatePage(name)
     local P = Instance.new("ScrollingFrame")
-    P.Size = UDim2.new(1, -8, 1, -8)
-    P.Position = UDim2.new(0, 4, 0, 4)
+    P.Size = UDim2.new(1, -10, 1, -10)
+    P.Position = UDim2.new(0, 5, 0, 5)
     P.BackgroundTransparency = 1; P.BorderSizePixel = 0
-    P.ScrollBarThickness = 3; P.Visible = false
+    P.ScrollBarThickness = 2; P.Visible = false
     P.CanvasSize = UDim2.new(0, 0, 0, 0)
     P.AutomaticCanvasSize = Enum.AutomaticSize.Y
     P.Parent = Content
-    local L = Instance.new("UIListLayout", P); L.Padding = UDim.new(0, 5)
+    local L = Instance.new("UIListLayout", P); L.Padding = UDim.new(0, 8)
     Pages[name] = P
     return P
 end
 
 local function CreateLabel(parent, title, desc)
     local L = Instance.new("TextLabel", parent)
-    L.Size = UDim2.new(1, -6, 0, 40)
-    L.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
-    L.TextColor3 = Color3.new(1, 1, 1); L.TextSize = 11
+    L.Size = UDim2.new(1, -10, 0, 45)
+    L.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+    L.TextColor3 = Color3.new(1, 1, 1); L.TextSize = 12
     L.Font = Enum.Font.Gotham; L.TextWrapped = true
     L.TextXAlignment = Enum.TextXAlignment.Left
-    L.Text = "  💀 " .. title .. "\n  " .. desc
-    Instance.new("UICorner", L).CornerRadius = UDim.new(0, 4)
+    L.Text = "  " .. title .. "\n  " .. desc
+    Instance.new("UICorner", L).CornerRadius = UDim.new(0, 8)
     return L
 end
 
 local function CreateButton(parent, title, cb)
     local B = Instance.new("TextButton", parent)
-    B.Size = UDim2.new(1, -6, 0, 28)
-    B.BackgroundColor3 = Color3.fromRGB(45, 15, 15)
-    B.Text = "  💀 " .. title; B.TextColor3 = Color3.new(1, 1, 1)
-    B.TextSize = 11; B.Font = Enum.Font.GothamBold
+    B.Size = UDim2.new(1, -10, 0, 32)
+    B.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+    B.Text = "  " .. title; B.TextColor3 = Color3.fromRGB(220, 220, 220)
+    B.TextSize = 12; B.Font = Enum.Font.Gotham
     B.TextXAlignment = Enum.TextXAlignment.Left
-    Instance.new("UICorner", B).CornerRadius = UDim.new(0, 4)
+    Instance.new("UICorner", B).CornerRadius = UDim.new(0, 6)
+    
+    B.MouseEnter:Connect(function()
+        TweenService:Create(B, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(40, 40, 45)}):Play()
+    end)
+    B.MouseLeave:Connect(function()
+        TweenService:Create(B, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(30, 30, 35)}):Play()
+    end)
+    
     B.MouseButton1Click:Connect(cb)
     return B
 end
 
 local function CreateToggle(parent, title, default, cb)
     local B = Instance.new("TextButton", parent)
-    B.Size = UDim2.new(1, -6, 0, 28)
-    B.BackgroundColor3 = default and Color3.fromRGB(180, 0, 0) or Color3.fromRGB(45, 15, 15)
-    B.Text = "  💀 " .. title .. ": " .. (default and "ON" or "OFF")
-    B.TextColor3 = Color3.new(1, 1, 1); B.TextSize = 11
-    B.Font = Enum.Font.GothamBold
+    B.Size = UDim2.new(1, -10, 0, 32)
+    B.BackgroundColor3 = default and Color3.fromRGB(180, 0, 0) or Color3.fromRGB(30, 30, 35)
+    B.Text = "  " .. title
+    B.TextColor3 = Color3.new(1, 1, 1); B.TextSize = 12
+    B.Font = Enum.Font.Gotham
     B.TextXAlignment = Enum.TextXAlignment.Left
-    Instance.new("UICorner", B).CornerRadius = UDim.new(0, 4)
+    Instance.new("UICorner", B).CornerRadius = UDim.new(0, 6)
+    
+    local Ind = Instance.new("Frame", B)
+    Ind.Size = UDim2.new(0, 16, 0, 16)
+    Ind.Position = UDim2.new(1, -24, 0.5, -8)
+    Ind.BackgroundColor3 = default and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(80, 80, 85)
+    Instance.new("UICorner", Ind).CornerRadius = UDim.new(1, 0)
+    
     local on = default
     B.MouseButton1Click:Connect(function()
         on = not on
-        B.Text = "  💀 " .. title .. ": " .. (on and "ON" or "OFF")
-        B.BackgroundColor3 = on and Color3.fromRGB(180, 0, 0) or Color3.fromRGB(45, 15, 15)
+        TweenService:Create(B, TweenInfo.new(0.2), {
+            BackgroundColor3 = on and Color3.fromRGB(180, 0, 0) or Color3.fromRGB(30, 30, 35)
+        }):Play()
+        TweenService:Create(Ind, TweenInfo.new(0.2), {
+            BackgroundColor3 = on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(80, 80, 85)
+        }):Play()
         cb(on)
     end)
     return B
@@ -239,19 +314,29 @@ end
 
 local function CreateTab(name, page)
     local B = Instance.new("TextButton", Tabs)
-    B.Size = UDim2.new(1, -6, 0, 26)
-    B.BackgroundColor3 = Color3.fromRGB(45, 15, 15)
-    B.Text = name; B.TextColor3 = Color3.new(1, 1, 1)
-    B.TextSize = 11; B.Font = Enum.Font.GothamBold
-    Instance.new("UICorner", B).CornerRadius = UDim.new(0, 4)
+    B.Size = UDim2.new(1, 0, 0, 32)
+    B.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
+    B.Text = name; B.TextColor3 = Color3.fromRGB(180, 180, 180)
+    B.TextSize = 12; B.Font = Enum.Font.GothamBold
+    Instance.new("UICorner", B).CornerRadius = UDim.new(0, 8)
+    
     B.MouseButton1Click:Connect(function()
-        if CurrentPage then CurrentPage.Visible = false end
-        CurrentPage = page; page.Visible = true
+        if CurrentPage then 
+            CurrentPage.Visible = false 
+            for _, btn in ipairs(Tabs:GetChildren()) do
+                if btn:IsA("TextButton") then
+                    TweenService:Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(22, 22, 26), TextColor3 = Color3.fromRGB(180, 180, 180)}):Play()
+                end
+            end
+        end
+        CurrentPage = page
+        page.Visible = true
+        TweenService:Create(B, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(180, 0, 0), TextColor3 = Color3.new(1, 1, 1)}):Play()
     end)
 end
 
 --==================================================
--- UTILIDADES
+-- UTILIDADES Y LÓGICA
 --==================================================
 
 local function GetCharacter() return LocalPlayer.Character end
@@ -294,14 +379,13 @@ local function StartAutoRep()
     end)
 end
 
--- === SISTEMA FAST REP ===
 task.spawn(function()
     while true do
         if State.FastRep then
-            FireRep(100) -- 100 Reps por segundo
-            task.wait(0.05) -- Envía 100 cada 0.05s, pero ajustado para simular 100/s
+            FireRep(100)
+            task.wait(0.05)
         elseif State.UltraFastRep then
-            FireRep(100) -- Envía el máximo permitido en un tick
+            FireRep(100)
             task.wait(0.01) 
         else
             task.wait(0.1)
@@ -454,7 +538,8 @@ local function MakeHitbox(boss)
     local e = boss:FindFirstChild("Hitbox")
     if e and e:IsA("BasePart") then return e end
     local base = boss:FindFirstChild("BossDamageHitbox", true)
-        or boss:FindFirstChild("HumanoidRootPart") or boss.PrimaryPart
+        or boss:FindFirstChild("HumanoidRootPart", true)
+        or boss.PrimaryPart
         or boss:FindFirstChildWhichIsA("BasePart")
     if not base then return nil end
     local hb = Instance.new("Part")
@@ -924,32 +1009,28 @@ local function ApplyLock(on)
 end
 
 --==================================================
--- CREAR PESTAÑAS Y CONECTAR
+-- CREAR PESTAÑAS Y CONECTAR (UI)
 --==================================================
 
 -- HOME
 local HomePage = CreatePage("Home")
-CreateLabel(HomePage, "TTM HUB", "Demon Edition")
+CreateLabel(HomePage, "TTM HUB", "Demon Edition - By Jean")
 CreateLabel(HomePage, "Jugador", LocalPlayer.Name .. " (" .. LocalPlayer.UserId .. ")")
 CreateLabel(HomePage, "Juego", "Muscle Legends")
-CreateLabel(HomePage, "Whitelist", "Autorizado ✅")
 CreateLabel(HomePage, "Créditos", "Creado por Jean")
 CreateTab("Home", HomePage)
 
--- STATS / FARM (AQUÍ ESTÁN LOS NUEVOS FAST REP)
+-- STATS / FARM
 local FarmPage = CreatePage("Farm")
 CreateLabel(FarmPage, "Farm", "Auto Rep y estadísticas")
-
 CreateToggle(FarmPage, "Fast Rep: 100 reps/s", false, function(v)
     State.FastRep = v
     if v then State.UltraFastRep = false end
 end)
-
 CreateToggle(FarmPage, "Ultra Fast Rep: 1000 reps/s", false, function(v)
     State.UltraFastRep = v
     if v then State.FastRep = false end
 end)
-
 CreateToggle(FarmPage, "Auto Rep Farm", false, function(v)
     State.AutoRepFarm = v
     if v then StartAutoRep() end
@@ -963,19 +1044,15 @@ CreateTab("Farm", FarmPage)
 -- PETS
 local PetsPage = CreatePage("Pets")
 CreateLabel(PetsPage, "Pets", "Auto Sell / Auto Evo")
-
-CreateLabel(PetsPage, "Vender mascotas específicas", "Marca abajo las que quieras vender")
 for _, petName in ipairs({"Spore Beast","Rift Hydra","Phase Mantis","Nebula Moth","Lunar Slug","UFO Axolotl"}) do
     CreateToggle(PetsPage, "Vender " .. petName, false, function(v)
         State.AutoSell.SelectedPets[petName] = v
     end)
 end
-
 CreateToggle(PetsPage, "Mantener 1 por tipo (sell)", false, function(v) State.AutoSell.KeepOnePerType = v end)
 CreateToggle(PetsPage, "AUTO SELL", false, function(v)
     if v then StartAutoSell() else StopAutoSell() end
 end)
-
 CreateLabel(PetsPage, "Auto Evo", "Selecciona abajo las que quieras evolucionar")
 for _, petName in ipairs({"Spore Beast","Rift Hydra","Phase Mantis","Nebula Moth"}) do
     CreateToggle(PetsPage, "Evo " .. petName, false, function(v)
@@ -1035,45 +1112,27 @@ end)
 CreateButton(KillsPage, "Whitelist: limpiar", function()
     State.AutoKillWhitelist = {}
 end)
-CreateButton(KillsPage, "Whitelist: agregar jugador", function()
-    for _, plr in ipairs(Players:GetPlayers()) do
-        if plr ~= LocalPlayer then
-            State.AutoKillWhitelist[plr.Name] = true
-            break
-        end
-    end
-end)
 CreateTab("Kills", KillsPage)
 
 -- CRYSTALS
 local CrystalPage = CreatePage("Crystals")
 CreateLabel(CrystalPage, "Crystals", "Auto Open / Buy Pets / Buy Auras")
-
-CreateLabel(CrystalPage, "Cristales disponibles", "El seleccionado se abrirá automáticamente")
 for _, c in ipairs({"Blue Crystal","Green Crystal","Frost Crystal","Mythical Crystal","Inferno Crystal","Legends Crystal","Alien Crystal","Jungle Crystal","Industrial Crystal","Zero Degrees Crystal","Galaxy Oracle Crystal"}) do
     CreateButton(CrystalPage, "Seleccionar: " .. c, function()
         State.SelectedCrystal = c
     end)
 end
 CreateToggle(CrystalPage, "AUTO OPEN CRYSTAL", false, function(v) State.AutoOpenCrystal = v end)
-
 CreateLabel(CrystalPage, "Buy Pets", "Compra mascotas de la tienda")
 for _, p in ipairs({"Spore Beast","Rift Hydra","Phase Mantis","Nebula Moth","Core Pup","Volt Talon","Reactor Beast","Plasma Ravager"}) do
     CreateButton(CrystalPage, "Pet: " .. p, function() State.SelectedPet = p end)
 end
 CreateToggle(CrystalPage, "AUTO BUY PET", false, function(v) State.AutoBuyPet = v end)
-
-CreateLabel(CrystalPage, "Buy Auras", "Compra auras")
-for _, a in ipairs({"Blue Aura","Red Aura","Green Aura","Purple Aura","Yellow Aura"}) do
-    CreateButton(CrystalPage, "Aura: " .. a, function() State.SelectedAura = a end)
-end
-CreateToggle(CrystalPage, "AUTO BUY AURA", false, function(v) State.AutoBuyAura = v end)
 CreateTab("Crystals", CrystalPage)
 
 -- EXTRAS
 local ExtrasPage = CreatePage("Extras")
 CreateLabel(ExtrasPage, "Extras", "Anti-AFK, Spin, Lock, Fast Tools, Teletransporte")
-
 CreateToggle(ExtrasPage, "ANTI-AFK", false, function(v)
     State.AntiAFK = v
     ApplyAntiAFK(v)
@@ -1087,13 +1146,12 @@ CreateToggle(ExtrasPage, "FAST TOOLS", false, function(v)
     State.FastTools = v
     if v then StartFastTools() elseif ToolsThread then task.cancel(ToolsThread); ToolsThread = nil end
 end)
-
 CreateLabel(ExtrasPage, "Gimnasio de Cero Grados", "Ponte frente al portal y presiona el botón de abajo para guardar la ubicación.")
 CreateButton(ExtrasPage, "1. Guardar mi ubicación actual (Portal)", function()
     local hrp = GetHRP()
     if hrp then
         State.ZeroDegreesPos = hrp.CFrame
-        print("[TTM HUB] Posición del portal guardada correctamente.")
+        Notify("Guardado", "Posición del portal guardada.")
     end
 end)
 CreateButton(ExtrasPage, "2. Teletransportarse al Portal", function()
@@ -1111,7 +1169,11 @@ CreateTab("Extras", ExtrasPage)
 
 CurrentPage = HomePage
 HomePage.Visible = true
+for _, btn in ipairs(Tabs:GetChildren()) do
+    if btn:IsA("TextButton") and btn.Text == "Home" then
+        TweenService:Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(180, 0, 0), TextColor3 = Color3.new(1, 1, 1)}):Play()
+    end
+end
 
 print("[TTM HUB] Demon Edition cargado correctamente.")
-print("[TTM HUB] Whitelist OK para " .. LocalPlayer.Name .. " (" .. LocalPlayer.UserId .. ")")
 print("[TTM HUB] Creado por Jean 💀.")
